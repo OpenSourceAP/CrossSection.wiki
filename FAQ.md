@@ -5,3 +5,7 @@
 A: This happens because we follow the Fama-French (1992) convention of being very conservative in assumptions about data availability.  We implement FF's convention by lagging annual accounting data by 6 months past the datadate, and then using the variable for 12 months after that, implying that an accounting number released today (April 2021) could be used to predict returns 18 months from today (October 2022).
 
 This kind of convention may not be the best nowadays, with how fast information moves compared to in 1992.  Indeed, Bowles, Reed, Ringgenberg, and Thornock (2020) show that anomaly profits are getting more and more concentrated in the days after earnings announcements.  But our reading of the lit is that there is still not yet a convention to replace the Fama-French one.  
+
+**Q: Why are your B/M and momentum long-short portfolios different than HML and momentum factors from Ken French's website?** 
+
+A: Our B/M long-short portfolios are simple single sorts, rather than the size-balanced 2 x 3 two-step constructions from Fama-French (1993).  That is, FF 1993 form HML by (1) forming 6 portfolios by sorting on size and book-to-market and then (2) going long-short the extreme book-to-market portfolios with equal-weighting.  Our code allows for this more complicated construction but we haven't built it yet.  Contributors are welcome!
