@@ -1,5 +1,7 @@
 # Frequently asked questions
 
+## General
+
 **Q: Why do some signals have data going out more than a year into the future?**  
 
 A: This happens because we follow the Fama-French (1992) convention of being very conservative in assumptions about data availability.  We implement FF's convention by lagging annual accounting data by 6 months past the datadate, and then using the variable for 12 months after that, implying that an accounting number released today (April 2021) could be used to predict returns 18 months from today (October 2022).
@@ -9,3 +11,11 @@ This kind of convention may not be the best nowadays, with how fast information 
 **Q: Why are your B/M and momentum long-short portfolios different than HML and momentum factors from Ken French's website?** 
 
 A: Our B/M long-short portfolios are simple single sorts, rather than the size-balanced 2 x 3 two-step constructions from Fama-French (1993).  That is, FF 1993 form HML by (1) forming 6 portfolios by sorting on size and book-to-market and then (2) going long-short the extreme book-to-market portfolios with equal-weighting.  Our code allows for this more complicated construction but we haven't built it yet.  Contributors are welcome!
+
+## Daily Portfolios
+**Q: Why are there only 204 daily long-short predictor portfolios while there are 205 monthly ones?**
+
+A: The daily portfolios don't use IO_ShortInterest (Asquith, Pathak, and Ritter), because this signal only involves stocks in the 99th percentile of short interest (https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/Code/Predictors/IO_ShortInterest.do) and as a result there are only a handful of stocks in each portfolio, and is screened out since we apply a 20 stocks minimum screen in the daily code. 
+
+We don't apply this screen in the monthly code because the monthly portfolio output includes the number of stocks in each portfolio-month, and so the user can screen out undiversified portfolios if he/she wishes.  But for the daily code, we find including this data to be too difficult to manage to be worth it, so we simply apply a screen.
+
