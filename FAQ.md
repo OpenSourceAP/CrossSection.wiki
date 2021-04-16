@@ -10,7 +10,11 @@ This kind of convention may not be the best nowadays, with how fast information 
 
 **Q: Why are your B/M and momentum long-short portfolios different than HML and momentum factors from Ken French's website?** 
 
-A: Our B/M long-short portfolios are simple single sorts, rather than the size-balanced 2 x 3 two-step constructions from Fama-French (1993).  That is, FF 1993 form HML by (1) forming 6 portfolios by sorting on size and book-to-market and then (2) going long-short the extreme book-to-market portfolios with equal-weighting.  Our code allows for this more complicated construction but we haven't built it yet.  Contributors are welcome!
+A: Our B/M long-short portfolios are simple single sorts based on Fama-French's (1992) univariate regression rather than the size-balanced 2 x 3 two-step constructions from Fama-French (1993).  That is, FF 1993 form HML by (1) forming 6 portfolios by sorting on size and book-to-market and then (2) going long-short the extreme book-to-market portfolios with equal-weighting.  Our code allows for this more complicated construction but we haven't built it yet.  Contributors are welcome!
+
+**Q: Why does BMdec (Book to market using December ME following Fama-French 1992) have updates in both June and December?  Shouldn't it only update in June, as FF 1992 say they "form portfolios each June?"**
+
+A: [tbc]
 
 ## Daily Portfolios
 **Q: Why are there only 204 daily long-short predictor portfolios while there are 205 monthly ones?**
