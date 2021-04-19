@@ -14,7 +14,7 @@ A: Our B/M long-short portfolios are simple single sorts based on Fama-French's 
 
 **Q: Why does BMdec (Book to market using December ME following Fama-French 1992) have updates in both June and December?  Shouldn't it only update in June, as FF 1992 say they "form portfolios each June?"**
 
-A: [tbc]
+A: BMdec is constructed with the most recent book equity with datadate from six months ago and with market capitalization from the most recent December. BMdec can update in months other than June due to firms having fiscal year end dates other than December.
 
 ## Daily Portfolios
 **Q: Why are there only 204 daily long-short predictor portfolios while there are 205 monthly ones?**
