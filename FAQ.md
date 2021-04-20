@@ -16,10 +16,5 @@ A: Our B/M long-short portfolios are simple single sorts based on Fama-French's 
 
 A: BMdec is constructed with the most recent book equity with datadate from six months ago and with market capitalization from the most recent December. BMdec can update in months other than June due to firms having fiscal year end dates other than December.
 
-## Daily Portfolios
-**Q: Why are there only 204 daily long-short predictor portfolios while there are 205 monthly ones?**
 
-A: The daily portfolios don't use IO_ShortInterest (Asquith, Pathak, and Ritter), because this signal only involves stocks in the 99th percentile of short interest (https://github.com/OpenSourceAP/CrossSection/blob/master/Signals/Code/Predictors/IO_ShortInterest.do) and as a result there are only a handful of stocks in each portfolio, and is screened out since we apply a 20 stocks minimum screen in the daily code. 
-
-We don't apply this screen in the monthly code because the monthly portfolio output includes the number of stocks in each portfolio-month, and so the user can screen out undiversified portfolios if he/she wishes.  But for the daily code, we find including this data to be too difficult to manage to be worth it, so we simply apply a screen.
 
