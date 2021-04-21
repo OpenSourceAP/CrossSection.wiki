@@ -1,7 +1,5 @@
 # Frequently asked questions
 
-## General
-
 **Q: Why do some signals have data going out more than a year into the future?**  
 
 A: This happens because we follow the Fama-French (1992) convention of being very conservative in assumptions about data availability.  We implement FF's convention by lagging annual accounting data by 6 months past the datadate, and then using the variable for 12 months after that, implying that an accounting number released today (April 2021) could be used to predict returns 18 months from today (October 2022).
