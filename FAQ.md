@@ -14,5 +14,7 @@ A: Our B/M long-short portfolios are simple single sorts based on Fama-French's 
 
 A: BMdec is constructed with the most recent book equity with datadate from six months ago and with market capitalization from the most recent December. BMdec can update in months other than June due to firms having fiscal year end dates other than December.
 
+**Q: Fama-French define "Other industry" as 4950-4959, 4960-4961, 4970-4971, 4990-4991, but `ffind.ado` also includes 900, 3990, 6797, 9995, 9997 as "Other."  Why is that?**
 
+A: via [@jacaskey](https://sites.google.com/site/judsoncaskey/data): "The 48-industry file on Kenneth French's website does not define these industries, at all, so the code I wrote put them in the "other" category rather than leave them unassigned to any of the industry groupings."
 
