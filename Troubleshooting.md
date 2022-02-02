@@ -26,12 +26,12 @@ Step 1 - Create a text file ~/.odbc.ini, and put the following text in there:
     Port             = 9737
     SSLmode          = require
 
-Step 2 - Check that odbc.ini is working.  Open Stata and run the following:
+Step 2 - Change Stata's odbcmgr to unixodbc permanently and check that odbc.ini is working.  Open Stata and run the following:
 
-    set odbcmgr unixodbc
+    set odbcmgr unixodbc, perm
     odbc load, exec("select * from crsp.dsf limit 10") dsn("wrds-postgres")
     list
 
-You should see some cusips and other stuff if it's working.  Like the WRDS-Cloud example, in this example you should set `wrdsConnection` in `master.do` to `"wrds-postgres"`.
+You should see some cusips and other stuff if it's working.  Like the WRDS-Cloud example, in this example you should set `wrdsConnection` in `master.do` to `"wrds-postgres"`.  Note that you should only have to run `set odbcmgr unixodbc, perm` once.  Stata should remember the next time you boot it up.
 
 
